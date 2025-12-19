@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - SECRET_KEY=change-me
+    volumes:
+      - ./auction.db:/app/auction.db
+  frontend:
+    build: ./web
+    ports:
+      - "5173:5000"
+    environment:
+      - VITE_API_URL=http://localhost:8000

@@ -34,4 +34,19 @@ WebSocket: Das Frontend kann WebSocket‑Verbindungen zum Backend öffnen (z. B.
 ---
 
 ## Branching & PR (optional)
-Wenn Sie möchten, erstelle ich einen Branch `feature/frontend`, commite die Änderungen und öffne einen Pull Request. Sagen Sie einfach Bescheid (Antwort: "Push/PR").
+Ich habe die Änderungen in Branch `feature/frontend` committed und die Pull Request geöffnet: https://github.com/Manfred19801/MJP-Handy-Shop/pull/1
+
+---
+
+## Docker / Produktion
+Es gibt Dockerfiles für Backend (`Dockerfile`) und Frontend (`web/Dockerfile`) sowie ein `docker-compose.yml` für lokale Produktion.
+
+Schnellstart (Production, lokal):
+
+1. Kopieren Sie `.env.example` nach `.env` und passen Sie Variablen an.
+2. Starten Sie: `docker compose up --build` (Backend unter http://localhost:8000, Frontend unter http://localhost:5173)
+
+Migrations:
+
+- Alembic ist hinzugefügt. Initiale Revision ist unter `alembic/versions/0001_create_tables.py`.
+- Führen Sie `make migrate` oder `alembic upgrade head` aus, um DB‑Schema anzuwenden.
